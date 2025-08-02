@@ -1,0 +1,42 @@
+import React, { useContext } from 'react';
+import { AppContext } from '../context/AppContext';
+import Spinner from './Spinner';
+import "./Blogs.css"
+
+
+const Blogs = () => {
+  const { posts, loading } = useContext(AppContext);
+  console.log("Printing inside blogs component");
+  console.log(posts);
+
+  return (
+    <div className='11/12 max-w-[670px] h-screen py-8 flex flex-col gap-y-7 mt-[66px] mb-[70px] justify-center items-center'>
+      {loading ? (
+        <Spinner />
+      ) : posts.length === 0 ? (
+        <div>
+          <p>No Posts Found</p>
+        </div>
+      ) : (
+        posts.map((post) => (
+          <div key={post.id}>
+            <p className="font-bold text-lg">{post.title}</p>
+            <p className='text-sm mt-[4px]'>
+              By <strong className='italic'>{post.author}</strong> on <em className='underline font-bold'>{post.category}</em>
+            </p>
+            <p className='text-sm mt-[4px]'>Posted on {post.date}</p>
+            <p className='text-md mt-[10px]'>{post.content}</p>
+            <div className='flex gap-x-3'>
+              {post.tags.map((tag, index) => (
+                <span key={index} className='text-blue-500 underline font-bold text-xs mt-[5px]'>{`#${tag} `}</span>
+              ))}
+            </div>
+            <hr />
+          </div>
+        ))
+      )}
+    </div>
+  );
+};
+
+export default Blogs;
